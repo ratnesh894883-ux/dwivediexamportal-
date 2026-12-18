@@ -1,0 +1,1823 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dwivedi Exam Portal | आपकी तैयारी • आपकी रैंक</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Devanagari for crisp Hindi typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              50: '#f0f4fa',
+              100: '#dce5f2',
+              700: '#163560',
+              800: '#0f294a',
+              900: '#0a1d36',
+              950: '#061224',
+            },
+            saffron: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              400: '#fb923c',
+              500: '#f97316',
+              600: '#ea580c',
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans Devanagari"', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Smooth scrolling and subtle custom scrollbar */
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+      background-color: #f4f7fb;
+      color: #0f172a;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Brand Header & Navigation -->
+  <header class="bg-navy-900 text-white sticky top-0 z-40 shadow-lg border-b border-navy-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Logo & Tagline -->
+        <button onclick="switchTab('home')" class="flex items-center gap-3 text-left focus:outline-none group">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-saffron-500 to-saffron-600 flex items-center justify-center shadow-md group-hover:scale-105 transition">
+            <i class="fa-solid fa-shield-halved text-white text-lg sm:text-xl"></i>
+          </div>
+          <div>
+            <div class="text-base sm:text-xl font-extrabold tracking-tight leading-tight flex items-center gap-2">
+              Dwivedi Exam Portal
+              <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider bg-saffron-500/20 text-saffron-400 border border-saffron-500/40 px-2 py-0.5 rounded-full">UPP • UPSI</span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-300 font-medium">आपकी तैयारी • आपकी रैंक</p>
+          </div>
+        </button>
+
+        <!-- Quick Stats Badge (Desktop) -->
+        <div class="hidden lg:flex items-center gap-3">
+          <div class="bg-navy-800/90 border border-navy-700 rounded-xl px-3.5 py-2 flex items-center gap-2.5">
+            <i class="fa-solid fa-fire text-saffron-400"></i>
+            <div class="text-xs leading-tight">
+              <div class="text-slate-300">दैनिक लक्ष्य</div>
+              <div id="header-target-progress" class="font-bold text-white">0% पूरा</div>
+            </div>
+          </div>
+          <button onclick="switchTab('tests')" class="bg-saffron-500 hover:bg-saffron-600 text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+            <i class="fa-solid fa-pen-to-square"></i>
+            मॉक टेस्ट दें
+          </button>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-200 hover:bg-navy-800 transition" aria-label="मेन्यू खोलें">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+
+      <!-- Desktop Navigation Tabs -->
+      <nav class="hidden md:flex items-center gap-1 pb-2 overflow-x-auto no-scrollbar" id="desktop-nav">
+        <button data-tab="home" onclick="switchTab('home')" class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap">
+          <i class="fa-solid fa-house"></i> होम
+        </button>
+        <button data-tab="tests" onclick="switchTab('tests')" class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap">
+          <i class="fa-solid fa-file-pen"></i> मॉक टेस्ट
+        </button>
+        <button data-tab="notes" onclick="switchTab('notes')" class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap">
+          <i class="fa-solid fa-book-open"></i> नोट्स और PDFs
+        </button>
+        <button data-tab="target" onclick="switchTab('target')" class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap">
+          <i class="fa-solid fa-bullseye"></i> डेली टारगेट
+        </button>
+        <button data-tab="syllabus" onclick="switchTab('syllabus')" class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap">
+          <i class="fa-solid fa-compass"></i> सिलेबस और रणनीति
+        </button>
+        <button data-tab="results" onclick="switchTab('results')" class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap">
+          <i class="fa-solid fa-trophy"></i> मेरे रिजल्ट्स
+        </button>
+        <button onclick="switchTab('admin')" class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap"><i class="fa-solid fa-user-shield"></i> Admin</button>
+      </nav>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-navy-950 border-t border-navy-800 px-4 py-3 space-y-1.5">
+      <button data-tab="home" onclick="switchTab('home'); toggleMobileMenu(false)" class="mobile-nav-tab w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3">
+        <i class="fa-solid fa-house w-5 text-center"></i> होम
+      </button>
+      <button data-tab="tests" onclick="switchTab('tests'); toggleMobileMenu(false)" class="mobile-nav-tab w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3">
+        <i class="fa-solid fa-file-pen w-5 text-center"></i> मॉक टेस्ट
+      </button>
+      <button data-tab="notes" onclick="switchTab('notes'); toggleMobileMenu(false)" class="mobile-nav-tab w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3">
+        <i class="fa-solid fa-book-open w-5 text-center"></i> नोट्स और PDFs
+      </button>
+      <button data-tab="target" onclick="switchTab('target'); toggleMobileMenu(false)" class="mobile-nav-tab w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3">
+        <i class="fa-solid fa-bullseye w-5 text-center"></i> डेली टारगेट
+      </button>
+      <button data-tab="syllabus" onclick="switchTab('syllabus'); toggleMobileMenu(false)" class="mobile-nav-tab w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3">
+        <i class="fa-solid fa-compass w-5 text-center"></i> सिलेबस और रणनीति
+      </button>
+      <button data-tab="results" onclick="switchTab('results'); toggleMobileMenu(false)" class="mobile-nav-tab w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3">
+        <i class="fa-solid fa-trophy w-5 text-center"></i> मेरे रिजल्ट्स
+      </button>
+      <button onclick="switchTab('admin'); toggleMobileMenu(false)" class="mobile-nav-tab w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3"><i class="fa-solid fa-user-shield w-5 text-center"></i> Admin Panel</button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: HOME ==================== -->
+    <section id="tab-home" class="tab-section fade-in space-y-8">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 text-white shadow-xl p-6 sm:p-10 lg:p-12">
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-saffron-500/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-blue-400/15 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8 space-y-5">
+            <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur border border-white/15 text-saffron-300 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
+              <i class="fa-solid fa-bolt"></i>
+              UPP • UPSI • UP State Exams स्पेशल पोर्टल
+            </div>
+            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+              खाकी और सरकारी नौकरी का सपना, अब <span class="text-saffron-400">सटीक रणनीति</span> के साथ पूरा करें!
+            </h1>
+            <p class="text-slate-200 text-sm sm:text-base max-w-2xl leading-relaxed">
+              <strong>Dwivedi Exam Portal</strong> पर पाएं UPP (UP Police Constable), UPSI (Sub-Inspector) और राज्य स्तरीय परीक्षाओं के लिए अपडेटेड मॉक टेस्ट, PYQ, फ्री नोट्स/PDFs और डेली टारगेट ट्रैकर -- बिल्कुल सरल और तेज़ इंटरफ़ेस में।
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button onclick="switchTab('tests')" class="bg-saffron-500 hover:bg-saffron-600 text-white font-bold px-6 py-3.5 rounded-2xl shadow-lg shadow-saffron-500/30 transition transform hover:-translate-y-0.5 flex items-center gap-2 text-sm sm:text-base">
+                शुरू करें <i class="fa-solid fa-arrow-right"></i>
+              </button>
+              <button onclick="switchTab('notes')" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-6 py-3.5 rounded-2xl transition text-sm sm:text-base flex items-center gap-2">
+                <i class="fa-solid fa-file-pdf text-saffron-300"></i> फ्री नोट्स देखें
+              </button>
+            </div>
+          </div>
+
+          <!-- Hero Right Quick Summary Card -->
+          <div class="lg:col-span-4 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 space-y-4">
+            <h3 class="font-bold text-base flex items-center gap-2 text-saffron-300">
+              <i class="fa-solid fa-chart-line"></i> आपकी तैयारी की झलक
+            </h3>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-navy-950/50 rounded-xl p-3.5 border border-white/10">
+            <div class="text-xs text-slate-300">औसत सटीकता</div>
+            <div id="hero-avg-accuracy" class="text-2xl font-extrabold text-saffron-400 mt-1">0%</div>
+          </div>
+              <div class="bg-navy-950/50 rounded-xl p-3.5 border border-white/10">
+                <div class="text-xs text-slate-300">औसत सटीकता</div>
+                <div id="hero-avg-accuracy" class="text-2xl font-extrabold text-saffron-400 mt-1">0%</div>
+              </div>
+            </div>
+            <div class="bg-navy-950/50 rounded-xl p-3.5 border border-white/10">
+              <div class="flex justify-between text-xs mb-1.5">
+                <span class="text-slate-300">आज का डेली टारगेट</span>
+                <span id="hero-target-text" class="font-bold text-white">0/5</span>
+              </div>
+              <div class="w-full bg-white/15 rounded-full h-2 overflow-hidden">
+                <div id="hero-target-bar" class="bg-saffron-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notice Strip -->
+      <div class="bg-saffron-50 border border-saffron-200 rounded-2xl px-4 py-3 flex items-center gap-3 text-saffron-800 text-xs sm:text-sm">
+        <span class="bg-saffron-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-md shrink-0">नया</span>
+        <p class="font-medium">
+          <strong>UPSI Hindi PYQ (40 Questions)</strong> मॉक टेस्ट अब लाइव है! अभी अपना टेस्ट दें और तुरंत स्कोर, सटीकता व विस्तृत व्याख्या देखें।
+        </p>
+      </div>
+
+      <!-- Student Dashboard Grid -->
+      <div>
+        <div class="flex items-end justify-between mb-5">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900">स्टूडेंट डैशबोर्ड</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">अपनी पसंद का सेक्शन चुनें और तैयारी शुरू करें</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <!-- Card 1: Mini Mock -->
+          <button onclick="switchTab('tests')" class="text-left group bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md hover:border-saffron-400 transition">
+            <div class="w-12 h-12 rounded-xl bg-saffron-100 text-saffron-600 flex items-center justify-center text-xl mb-4 group-hover:scale-105 transition">
+              <i class="fa-solid fa-stopwatch"></i>
+            </div>
+            <h3 class="font-bold text-navy-900 text-base">Mini Mock</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">कम समय में तेज़ अभ्यास के लिए छोटे व सटीक प्रैक्टिस टेस्ट।</p>
+            <div class="mt-4 text-xs font-bold text-saffron-600 flex items-center gap-1">
+              टेस्ट शुरू करें <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            </div>
+          </button>
+
+          <!-- Card 2: Full Mock -->
+          <button onclick="switchTab('tests')" class="text-left group bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md hover:border-navy-700 transition">
+            <div class="w-12 h-12 rounded-xl bg-navy-100 text-navy-800 flex items-center justify-center text-xl mb-4 group-hover:scale-105 transition">
+              <i class="fa-solid fa-clipboard-check"></i>
+            </div>
+            <h3 class="font-bold text-navy-900 text-base">Full Mock</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">UPP और UPSI के असली परीक्षा पैटर्न पर आधारित पूरे मॉक टेस्ट।</p>
+            <div class="mt-4 text-xs font-bold text-navy-800 flex items-center gap-1">
+              अभ्यास करें <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            </div>
+          </button>
+
+          <!-- Card 3: Subject Wise Tests -->
+          <button onclick="switchTab('tests')" class="text-left group bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-500 transition">
+            <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl mb-4 group-hover:scale-105 transition">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <h3 class="font-bold text-navy-900 text-base">Subject Wise Tests</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">हिन्दी, GK/UP स्पेशल, रीजनिंग, गणित और मूलविधि के अलग-अलग टेस्ट।</p>
+            <div class="mt-4 text-xs font-bold text-blue-700 flex items-center gap-1">
+              विषय चुनें <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            </div>
+          </button>
+
+          <!-- Card 4: Previous Year Papers (PYQ) -->
+          <button onclick="switchTab('notes', 'UPP Special')" class="text-left group bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-500 transition">
+            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-4 group-hover:scale-105 transition">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+            </div>
+            <h3 class="font-bold text-navy-900 text-base">Previous Year Papers (PYQ)</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">पिछले वर्षों के असली प्रश्न-पत्र हल सहित और PDF डाउनलोड।</p>
+            <div class="mt-4 text-xs font-bold text-emerald-700 flex items-center gap-1">
+              PYQ देखें <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            </div>
+          </button>
+
+          <!-- Card 5: Notes & PDFs -->
+          <button onclick="switchTab('notes')" class="text-left group bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md hover:border-purple-500 transition">
+            <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl mb-4 group-hover:scale-105 transition">
+              <i class="fa-solid fa-file-pdf"></i>
+            </div>
+            <h3 class="font-bold text-navy-900 text-base">Notes & PDFs</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">फ्री और स्पेशल हैंडरिटन नोट्स, मूलविधि, संविधान व हिन्दी PDFs।</p>
+            <div class="mt-4 text-xs font-bold text-purple-700 flex items-center gap-1">
+              नोट्स खोलें <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            </div>
+          </button>
+
+          <!-- Card 6: Daily Target -->
+          <button onclick="switchTab('target')" class="text-left group bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md hover:border-rose-500 transition">
+            <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-xl mb-4 group-hover:scale-105 transition">
+              <i class="fa-solid fa-bullseye"></i>
+            </div>
+            <h3 class="font-bold text-navy-900 text-base">Daily Target</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">रोज़ाना का स्टडी प्लान सेट करें और पूरा होने पर टिक लगाएं।</p>
+            <div class="mt-4 text-xs font-bold text-rose-700 flex items-center gap-1">
+              टारगेट देखें <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            </div>
+          </button>
+
+          <!-- Card 7: Syllabus, Weightage & Strategy -->
+          <button onclick="switchTab('syllabus')" class="text-left group bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md hover:border-amber-500 transition">
+            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-4 group-hover:scale-105 transition">
+              <i class="fa-solid fa-compass"></i>
+            </div>
+            <h3 class="font-bold text-navy-900 text-base">सिलेबस और रणनीति</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">UPP व UPSI का पूरा सिलेबस, विषयवार वेटेज और स्मार्ट तैयारी टिप्स।</p>
+            <div class="mt-4 text-xs font-bold text-amber-700 flex items-center gap-1">
+              गाइड पढ़ें <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            </div>
+          </button>
+
+          <!-- Card 8: My Results -->
+          <button onclick="switchTab('results')" class="text-left group bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md hover:border-teal-500 transition">
+            <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-xl mb-4 group-hover:scale-105 transition">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h3 class="font-bold text-navy-900 text-base">My Results</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">अपने सभी दिए गए टेस्ट के स्कोर, सटीकता और सुधार की रिपोर्ट।</p>
+            <div class="mt-4 text-xs font-bold text-teal-700 flex items-center gap-1">
+              रिजल्ट देखें <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: MOCK TESTS ==================== -->
+    <section id="tab-tests" class="tab-section hidden fade-in space-y-6">
+      <!-- Test Selection View -->
+      <div id="test-list-view" class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold text-navy-900">मॉक टेस्ट सिरीज़ (UPP & UPSI)</h2>
+            <p class="text-sm text-slate-500 mt-1">नीचे से कोई भी टेस्ट चुनें और लाइव टाइमर के साथ अभ्यास करें।</p>
+          </div>
+          <span class="inline-flex items-center gap-2 bg-navy-100 text-navy-800 px-3.5 py-1.5 rounded-full text-xs font-bold self-start sm:self-auto">
+            <i class="fa-solid fa-circle-check text-emerald-600"></i> तुरंत रिजल्ट व व्याख्या
+          </span>
+        </div>
+
+        <div id="test-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Injected by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Active Quiz Runner View -->
+      <div id="test-runner-view" class="hidden space-y-5">
+        <!-- Runner Top Bar -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4 sticky top-20 z-30">
+          <div>
+            <span id="active-test-badge" class="text-[11px] font-bold uppercase bg-saffron-100 text-saffron-700 px-2.5 py-0.5 rounded-full">Mini Mock</span>
+            <h3 id="active-test-title" class="text-base sm:text-lg font-extrabold text-navy-900 mt-1">टेस्ट का नाम</h3>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="bg-navy-900 text-white px-4 py-2 rounded-xl flex items-center gap-2 font-mono font-bold text-sm sm:text-base shadow">
+              <i class="fa-regular fa-clock text-saffron-400"></i>
+              <span id="quiz-timer">05:00</span>
+            </div>
+            <button onclick="openSubmitModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-4 py-2 rounded-xl shadow transition">
+              सबमिट करें
+            </button>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-5">
+          <!-- Question Area -->
+          <div class="lg:col-span-8 bg-white rounded-2xl p-5 sm:p-7 border border-slate-200 shadow-sm space-y-6">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <span id="question-counter" class="text-sm font-bold text-navy-800">प्रश्न 1 / 5</span>
+              <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">सही: +2 अंक • गलत: -0.5 अंक</span>
+            </div>
+
+            <div id="question-text" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+              प्रश्न लोड हो रहा है...
+            </div>
+
+            <div id="options-container" class="space-y-3">
+              <!-- Options injected by JS -->
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+              <button id="prev-q-btn" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition disabled:opacity-40">
+                <i class="fa-solid fa-arrow-left mr-1"></i> पिछला
+              </button>
+              <button onclick="clearCurrentAnswer()" class="px-4 py-2.5 rounded-xl text-rose-600 font-semibold text-sm hover:bg-rose-50 transition">
+                <i class="fa-solid fa-eraser mr-1"></i> जवाब हटाएं
+              </button>
+              <button id="next-q-btn" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-900 text-white font-semibold text-sm transition">
+                अगला <i class="fa-solid fa-arrow-right ml-1"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Question Palette Sidebar -->
+          <div class="lg:col-span-4 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm h-fit space-y-4">
+            <h4 class="font-bold text-navy-900 text-sm flex items-center gap-2">
+              <i class="fa-solid fa-grid-2 text-saffron-500"></i> प्रश्न पैलेट
+            </h4>
+            <div id="question-palette" class="grid grid-cols-5 gap-2">
+              <!-- Numbers injected by JS -->
+            </div>
+            <div class="pt-3 border-t border-slate-100 space-y-2 text-xs text-slate-600">
+              <div class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-emerald-500 inline-block"></span> उत्तर दिया गया</div>
+              <div class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-slate-100 border border-slate-300 inline-block"></span> उत्तर नहीं दिया</div>
+              <div class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-navy-900 inline-block"></span> वर्तमान प्रश्न</div>
+            </div>
+            <button onclick="exitTest()" class="w-full mt-2 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-semibold transition">
+              टेस्ट रद्द करें व वापस जाएं
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Test Result & Review View -->
+      <div id="test-result-view" class="hidden space-y-6">
+        <div class="bg-gradient-to-br from-navy-900 to-navy-800 text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+              <span class="inline-block bg-saffron-500/20 text-saffron-300 border border-saffron-400/40 text-xs font-bold px-3 py-1 rounded-full mb-2">टेस्ट पूरा हुआ!</span>
+              <h2 id="result-test-title" class="text-2xl sm:text-3xl font-extrabold">परिणाम विश्लेषण</h2>
+              <p class="text-slate-300 text-sm mt-1">आपका यह प्रयास आपके "मेरे रिजल्ट्स" में सेव कर दिया गया है।</p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="exitTest()" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition">
+                अन्य टेस्ट दें
+              </button>
+              <button onclick="switchTab('results')" class="bg-saffron-500 hover:bg-saffron-600 text-white font-bold px-4 py-2.5 rounded-xl text-sm shadow transition">
+                सभी रिजल्ट्स देखें
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
+            <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+              <div class="text-xs text-slate-300">कुल स्कोर</div>
+              <div id="res-score" class="text-2xl sm:text-3xl font-extrabold text-saffron-400 mt-1">0 / 10</div>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+              <div class="text-xs text-slate-300">सटीकता (Accuracy)</div>
+              <div id="res-accuracy" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1">0%</div>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+              <div class="text-xs text-slate-300">सही / गलत</div>
+              <div id="res-correct-wrong" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">0 / 0</div>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+              <div class="text-xs text-slate-300">छोड़े गए प्रश्न</div>
+              <div id="res-skipped" class="text-2xl sm:text-3xl font-extrabold text-slate-200 mt-1">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Review -->
+        <div class="space-y-4">
+          <h3 class="text-lg sm:text-xl font-extrabold text-navy-900">विस्तृत उत्तर समीक्षा और व्याख्या</h3>
+          <div id="result-review-list" class="space-y-4">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: NOTES & PDFs ==================== -->
+    <section id="tab-notes" class="tab-section hidden fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-extrabold text-navy-900">नोट्स और PDFs लाइब्रेरी</h2>
+          <p class="text-sm text-slate-500 mt-1">विषय और परीक्षा के अनुसार स्टडी मटेरियल फ़िल्टर करें।</p>
+        </div>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="flex flex-wrap gap-2" id="notes-filters">
+        <button data-cat="All" onclick="filterNotes('All')" class="note-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">सभी नोट्स</button>
+        <button data-cat="Free PDFs" onclick="filterNotes('Free PDFs')" class="note-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">Free PDFs</button>
+        <button data-cat="UPP Special" onclick="filterNotes('UPP Special')" class="note-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">UP Police Special</button>
+        <button data-cat="Mool Vidhi" onclick="filterNotes('Mool Vidhi')" class="note-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">UPSI मूलविधि और संविधान</button>
+        <button data-cat="Hindi Notes" onclick="filterNotes('Hindi Notes')" class="note-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">सामान्य हिन्दी</button>
+      </div>
+
+      <!-- Notes Grid -->
+      <div id="notes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Injected by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: DAILY TARGET ==================== -->
+    <section id="tab-target" class="tab-section hidden fade-in space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="text-2xl font-extrabold text-navy-900 flex items-center gap-2">
+              <i class="fa-solid fa-bullseye text-saffron-500"></i> आज का डेली टारगेट
+            </h2>
+            <p class="text-sm text-slate-500 mt-1">नियमितता ही सफलता की कुंजी है। पूरा होने पर टिक लगाएं (ऑटो-सेव होता है)।</p>
+          </div>
+          <div class="text-left sm:text-right">
+            <div id="target-percent-badge" class="text-2xl font-extrabold text-navy-900">0% पूरा</div>
+            <div id="target-count-text" class="text-xs text-slate-500 font-medium">0 में से 0 कार्य पूरे</div>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-100 rounded-full h-3.5 overflow-hidden mb-6">
+          <div id="target-progress-bar" class="bg-gradient-to-r from-navy-800 to-saffron-500 h-3.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- Add Custom Task -->
+        <form onsubmit="addDailyTask(event)" class="flex flex-col sm:flex-row gap-3 mb-6">
+          <input id="new-task-input" type="text" placeholder="अपना नया स्टडी टारगेट जोड़ें (जैसे: 50 रीजनिंग प्रश्न हल करें)..." class="flex-1 px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-navy-700 focus:ring-2 focus:ring-navy-100 text-sm" />
+          <button type="submit" class="bg-navy-900 hover:bg-navy-800 text-white font-bold px-5 py-3 rounded-xl text-sm transition flex items-center justify-center gap-2 shrink-0">
+            <i class="fa-solid fa-plus"></i> टारगेट जोड़ें
+          </button>
+        </form>
+
+        <!-- Tasks List -->
+        <div id="daily-tasks-list" class="space-y-3">
+          <!-- Injected by JS -->
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+          <button onclick="resetDailyTasks()" class="text-xs font-semibold text-slate-500 hover:text-rose-600 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-rotate-left"></i> सभी टिक रीसेट करें
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: SYLLABUS & STRATEGY ==================== -->
+    <section id="tab-syllabus" class="tab-section hidden fade-in space-y-6">
+      <div>
+        <h2 class="text-2xl font-extrabold text-navy-900">सिलेबस, वेटेज और स्मार्ट रणनीति</h2>
+        <p class="text-sm text-slate-500 mt-1">UP Police Constable (UPP) और Sub-Inspector (UPSI) के लिए विषयवार पूरी जानकारी।</p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6">
+        <!-- UPP Pattern Card -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <span class="text-xs font-bold text-saffron-600 bg-saffron-50 px-2.5 py-0.5 rounded-full">150 प्रश्न • 300 अंक</span>
+              <h3 class="text-xl font-extrabold text-navy-900 mt-1">UP Police Constable (UPP)</h3>
+            </div>
+            <div class="text-xs font-semibold text-slate-500 text-right">समय: 120 मिनट<br/>नेगेटिव: -0.5 अंक</div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead>
+                <tr class="text-xs text-slate-500 border-b border-slate-200">
+                  <th class="py-2 font-bold">विषय</th>
+                  <th class="py-2 font-bold text-center">प्रश्न</th>
+                  <th class="py-2 font-bold text-right">अंक</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="py-2.5 font-semibold text-navy-900">सामान्य ज्ञान (GK / UP स्पेशल)</td><td class="py-2.5 text-center">38</td><td class="py-2.5 text-right font-bold">76</td></tr>
+                <tr><td class="py-2.5 font-semibold text-navy-900">सामान्य हिन्दी</td><td class="py-2.5 text-center">37</td><td class="py-2.5 text-right font-bold">74</td></tr>
+                <tr><td class="py-2.5 font-semibold text-navy-900">संख्यात्मक एवं मानसिक योग्यता (Maths)</td><td class="py-2.5 text-center">38</td><td class="py-2.5 text-right font-bold">76</td></tr>
+                <tr><td class="py-2.5 font-semibold text-navy-900">मानसिक अभिरुचि एवं तार्किक क्षमता (Reasoning)</td><td class="py-2.5 text-center">37</td><td class="py-2.5 text-right font-bold">74</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- UPSI Pattern Card -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <span class="text-xs font-bold text-navy-700 bg-navy-50 px-2.5 py-0.5 rounded-full">160 प्रश्न • 400 अंक</span>
+              <h3 class="text-xl font-extrabold text-navy-900 mt-1">UP Sub-Inspector (UPSI)</h3>
+            </div>
+            <div class="text-xs font-semibold text-slate-500 text-right">समय: 120 मिनट<br/>प्रत्येक विषय में 35% अनिवार्य</div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead>
+                <tr class="text-xs text-slate-500 border-b border-slate-200">
+                  <th class="py-2 font-bold">विषय</th>
+                  <th class="py-2 font-bold text-center">प्रश्न</th>
+                  <th class="py-2 font-bold text-right">अंक</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="py-2.5 font-semibold text-navy-900">सामान्य हिन्दी</td><td class="py-2.5 text-center">40</td><td class="py-2.5 text-right font-bold">100</td></tr>
+                <tr><td class="py-2.5 font-semibold text-navy-900">मूलविधि, संविधान व सामान्य ज्ञान</td><td class="py-2.5 text-center">40</td><td class="py-2.5 text-right font-bold">100</td></tr>
+                <tr><td class="py-2.5 font-semibold text-navy-900">संख्यात्मक एवं मानसिक योग्यता</td><td class="py-2.5 text-center">40</td><td class="py-2.5 text-right font-bold">100</td></tr>
+                <tr><td class="py-2.5 font-semibold text-navy-900">मानसिक अभिरुचि / तार्किक परीक्षा</td><td class="py-2.5 text-center">40</td><td class="py-2.5 text-right font-bold">100</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Step Strategy Card -->
+      <div class="bg-navy-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+        <h3 class="text-lg sm:text-xl font-extrabold mb-5 flex items-center gap-2 text-saffron-400">
+          <i class="fa-solid fa-lightbulb"></i> चयन के लिए 4-स्टेप गोल्डन रणनीति
+        </h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+            <div class="text-saffron-400 font-extrabold text-lg mb-1">01. हिन्दी व रीजनिंग</div>
+            <p class="text-xs text-slate-200 leading-relaxed">ये दोनों स्कोरिंग विषय हैं। इनमें 90%+ सटीकता का लक्ष्य रखें ताकि मेरिट में मजबूत बढ़त मिले।</p>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+            <div class="text-saffron-400 font-extrabold text-lg mb-1">02. UP स्पेशल + संविधान</div>
+            <p class="text-xs text-slate-200 leading-relaxed">UPSI में अनुच्छेद, संशोधन व मूलविधि (IPC/BNS) और UPP में UP GK पर विशेष ध्यान दें।</p>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+            <div class="text-saffron-400 font-extrabold text-lg mb-1">03. PYQ का अभ्यास</div>
+            <p class="text-xs text-slate-200 leading-relaxed">पिछले 5 वर्षों के प्रश्न-पत्र कम से कम 2 बार हल करें जिससे परीक्षा का असली स्तर समझ आए।</p>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+            <div class="text-saffron-400 font-extrabold text-lg mb-1">04. मॉक टेस्ट विश्लेषण</div>
+            <p class="text-xs text-slate-200 leading-relaxed">सिर्फ टेस्ट देना काफी नहीं है। गलत प्रश्नों की अलग नोटबुक बनाएं और हर रविवार रिवीज़न करें।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: MY RESULTS ==================== -->
+    <section id="tab-results" class="tab-section hidden fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-extrabold text-navy-900">मेरे रिजल्ट्स (Test History)</h2>
+          <p class="text-sm text-slate-500 mt-1">आपके सभी पूरे किए गए मॉक टेस्ट के स्कोर यहाँ सुरक्षित रहते हैं।</p>
+        </div>
+        <button onclick="clearAllResults()" id="clear-results-btn" class="text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-4 py-2 rounded-xl transition self-start sm:self-auto">
+          <i class="fa-solid fa-trash-can mr-1"></i> इतिहास साफ़ करें
+        </button>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-xs text-slate-500 font-semibold">कुल दिए गए टेस्ट</div>
+          <div id="res-tab-total" class="text-3xl font-extrabold text-navy-900 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-xs text-slate-500 font-semibold">औसत सटीकता</div>
+          <div id="res-tab-accuracy" class="text-3xl font-extrabold text-emerald-600 mt-1">0%</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-xs text-slate-500 font-semibold">सर्वश्रेष्ठ स्कोर (%)</div>
+          <div id="res-tab-best" class="text-3xl font-extrabold text-saffron-500 mt-1">0%</div>
+        </div>
+      </div>
+
+      <!-- Results Table / List -->
+      <div id="results-history-container" class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- Injected by JS -->
+      </div>
+    </section>
+
+
+    <!-- ADMIN PANEL -->
+    <section id="tab-admin" class="tab-section hidden fade-in space-y-5">
+      <div><h2 class="text-2xl font-extrabold text-navy-900">Admin Panel</h2><p class="text-sm text-slate-500 mt-1">यहाँ से आप बिना HTML बदले नए मॉक टेस्ट जोड़ सकते हैं।</p></div>
+      <div id="admin-login-box" class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 max-w-lg">
+        <h3 class="font-bold text-lg">Admin Login</h3>
+        <input id="admin-email" type="email" placeholder="Admin Gmail" class="w-full border rounded-xl p-3 text-sm">
+        <input id="admin-password" type="password" placeholder="Password" class="w-full border rounded-xl p-3 text-sm">
+        <button onclick="adminLogin()" class="w-full bg-navy-900 text-white rounded-xl p-3 font-bold">Login करें</button>
+        <p id="admin-login-msg" class="text-sm text-rose-600"></p>
+      </div>
+      <div id="admin-work-box" class="hidden bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+        <div class="flex items-center justify-between"><h3 class="font-bold text-lg">नया Quiz जोड़ें</h3><button onclick="adminLogout()" class="text-sm text-rose-600 font-bold">Logout</button></div>
+        <input id="new-quiz-title" class="w-full border rounded-xl p-3 text-sm" placeholder="टेस्ट का नाम (जैसे हिन्दी वर्णमाला)">
+        <input id="new-quiz-subject" class="w-full border rounded-xl p-3 text-sm" placeholder="विषय (जैसे सामान्य हिन्दी)" value="सामान्य हिन्दी">
+        <input id="new-quiz-minutes" type="number" min="1" value="30" class="w-full border rounded-xl p-3 text-sm" placeholder="समय मिनट में">
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-sm text-amber-900">PDF से टेक्स्ट निकालें (टेक्स्ट वाली PDF ही)। निकला हुआ टेक्स्ट देखकर नीचे हर प्रश्न के विकल्प और सही उत्तर भरें। स्कैन की हुई फोटो PDF अपने आप नहीं पढ़ी जाएगी।</div>
+        <input id="quiz-pdf-file" type="file" accept="application/pdf" class="w-full text-sm">
+        <button onclick="extractQuizPdf()" class="bg-slate-100 border rounded-xl px-4 py-2 text-sm font-bold">PDF का टेक्स्ट निकालें</button>
+        <textarea id="quiz-pdf-text" rows="5" class="w-full border rounded-xl p-3 text-xs" placeholder="PDF से निकला टेक्स्ट यहाँ दिखेगा"></textarea>
+        <div class="border-t pt-4 space-y-3"><h4 class="font-bold">एक-एक प्रश्न जोड़ें</h4>
+          <textarea id="q-text" rows="2" class="w-full border rounded-xl p-3 text-sm" placeholder="प्रश्न लिखें"></textarea>
+          <input id="q-a" class="w-full border rounded-xl p-3 text-sm" placeholder="विकल्प A">
+          <input id="q-b" class="w-full border rounded-xl p-3 text-sm" placeholder="विकल्प B">
+          <input id="q-c" class="w-full border rounded-xl p-3 text-sm" placeholder="विकल्प C">
+          <input id="q-d" class="w-full border rounded-xl p-3 text-sm" placeholder="विकल्प D">
+          <label class="text-sm font-semibold">सही उत्तर</label><select id="q-answer" class="w-full border rounded-xl p-3 text-sm"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+          <input id="q-explanation" class="w-full border rounded-xl p-3 text-sm" placeholder="व्याख्या (वैकल्पिक)">
+          <button onclick="addQuestionDraft()" class="w-full bg-saffron-500 text-white rounded-xl p-3 font-bold">इस प्रश्न को सूची में जोड़ें</button>
+          <p id="draft-count" class="text-sm text-emerald-700 font-bold">अभी 0 प्रश्न जुड़े हैं</p><div id="draft-list" class="text-xs text-slate-600 space-y-1"></div>
+        </div>
+        <button onclick="saveCloudQuiz()" class="w-full bg-emerald-600 text-white rounded-xl p-3 font-bold">Quiz सेव करें और छात्रों को दिखाएँ</button>
+        <p id="admin-save-msg" class="text-sm font-semibold"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy-950 text-slate-400 text-xs sm:text-sm py-6 mt-12 border-t border-navy-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-white font-bold">
+        <i class="fa-solid fa-shield-halved text-saffron-500"></i>
+        Dwivedi Exam Portal
+        <span class="text-slate-400 font-normal">| आपकी तैयारी • आपकी रैंक</span>
+      </div>
+      <p class="text-center sm:text-right">UPP, UPSI एवं State Exams की समर्पित तैयारी हेतु © 2026 Dwivedi Exam Portal</p>
+    </div>
+  </footer>
+
+  <!-- Custom Submit Confirmation Modal (No native confirm/alert) -->
+  <div id="submit-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4 fade-in">
+      <div class="w-12 h-12 rounded-2xl bg-saffron-100 text-saffron-600 flex items-center justify-center text-xl mx-auto">
+        <i class="fa-solid fa-paper-plane"></i>
+      </div>
+      <h3 class="text-lg font-extrabold text-navy-900 text-center">क्या आप टेस्ट सबमिट करना चाहते हैं?</h3>
+      <p id="submit-modal-summary" class="text-sm text-slate-600 text-center">आपने 0 में से 0 प्रश्नों का उत्तर दिया है।</p>
+      <div class="flex gap-3 pt-2">
+        <button onclick="closeSubmitModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50 transition">
+          वापस जाएं
+        </button>
+        <button onclick="submitTest()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition">
+          हाँ, सबमिट करें
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Note Preview Modal -->
+  <div id="note-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 fade-in">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="note-modal-cat" class="text-[11px] font-bold bg-navy-100 text-navy-800 px-2.5 py-0.5 rounded-full">PDF</span>
+          <h3 id="note-modal-title" class="text-lg font-extrabold text-navy-900 mt-2">नोट्स शीर्षक</h3>
+        </div>
+        <button onclick="closeNoteModal()" class="p-1.5 text-slate-400 hover:text-slate-700">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <p id="note-modal-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 text-xs text-slate-600 space-y-1.5">
+        <div class="flex justify-between"><span>फाइल का प्रकार:</span><span class="font-bold text-navy-900">PDF दस्तावेज़</span></div>
+        <div class="flex justify-between"><span>भाषा:</span><span class="font-bold text-navy-900">हिन्दी (सरल भाषा)</span></div>
+        <div class="flex justify-between"><span>पृष्ठ संख्या:</span><span id="note-modal-pages" class="font-bold text-navy-900">24 पेज</span></div>
+      </div>
+      <div class="flex gap-3 pt-1">
+        <button onclick="closeNoteModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50 transition">बंद करें</button>
+        <button onclick="mockDownloadNote()" class="flex-1 py-2.5 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white font-bold text-sm shadow transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-download"></i> डाउनलोड PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-navy-900 text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-2xl shadow-xl border border-navy-700 flex items-center gap-2.5">
+    <i class="fa-solid fa-circle-check text-saffron-400"></i>
+    <span id="toast-msg">सफलतापूर्वक सेव हुआ!</span>
+  </div>
+
+  <script>
+    // ==================== DATA: MOCK TESTS ====================
+    let CLOUD_TESTS = []; window.setCloudTests = (items) => { CLOUD_TESTS = items; renderTestCards(); };
+    const MOCK_TESTS = [
+      {
+        id: 'upsi-hindi-pyq-40',
+        badge: 'PYQ • UPSI Special',
+        title: 'UPSI Hindi PYQ (40 Questions)',
+        description: 'UPSI पिछली परीक्षाओं पर आधारित वर्णमाला, संधि, समास, अलंकार, रस, छंद, तत्सम-तद्भव, विलोम, पर्यायवाची, मुहावरे, हिंदी साहित्य, पुरस्कार, वर्तनी, वाक्य शुद्धि और राजभाषा के 40 महत्वपूर्ण प्रश्न।',
+        durationMinutes: 30,
+        subject: 'सामान्य हिन्दी (PYQ)',
+        color: 'saffron',
+        questions: [
+          {
+            q: "हिंदी वर्णमाला में 'ऊष्म व्यंजन' कौन-से हैं?",
+            options: ['श, ष, स, ह', 'य, र, ल, व', 'क्ष, त्र, ज्ञ, श्र', 'क, ख, ग, घ'],
+            answer: 0,
+            explanation: "जिन व्यंजनों के उच्चारण में मुख से ऊष्मा (गर्म वायु) निकलती है, उन्हें ऊष्म या संघर्षी व्यंजन कहते हैं। ये चार हैं-- श, ष, स, ह।",
+            difficulty: 'Easy',
+            topic: 'वर्णमाला'
+          },
+          {
+            q: "'अंतस्थ व्यंजन' य, र, ल, व में से किस वर्ण को 'पार्श्विक व्यंजन' कहा जाता है?",
+            options: ['य', 'र', 'ल', 'व'],
+            answer: 2,
+            explanation: "'ल' के उच्चारण में हवा जीभ के पार्श्व (बगल) से निकल जाती है, इसलिए इसे पार्श्विक व्यंजन कहते हैं, जबकि 'र' को लुंठित व्यंजन कहा जाता है।",
+            difficulty: 'Medium',
+            topic: 'वर्णमाला'
+          },
+          {
+            q: "'जगन्नाथ' शब्द का सही संधि-विच्छेद और संधि का नाम क्या है?",
+            options: ['जग + नाथ (स्वर संधि)', 'जगत् + नाथ (व्यंजन संधि)', 'जगन् + नाथ (विसर्ग संधि)', 'जगतः + नाथ (विसर्ग संधि)'],
+            answer: 1,
+            explanation: "वर्ग के पहले वर्ण (त्) का पाँचवें वर्ण (न्) में परिवर्तन होने के कारण 'जगत् + नाथ = जगन्नाथ' व्यंजन संधि का उदाहरण है।",
+            difficulty: 'Easy',
+            topic: 'संधि'
+          },
+          {
+            q: "'महौषध' शब्द में कौन-सी स्वर संधि है?",
+            options: ['गुण स्वर संधि', 'दीर्घ स्वर संधि', 'वृद्धि स्वर संधि', 'यण स्वर संधि'],
+            answer: 2,
+            explanation: "'महा + औषध = महौषध' (आ + औ = औ)। जब अ/आ के बाद ए/ऐ या ओ/औ आए तो क्रमशः ऐ व औ हो जाता है, इसे वृद्धि स्वर संधि कहते हैं।",
+            difficulty: 'Medium',
+            topic: 'संधि'
+          },
+          {
+            q: "'निश्चल' शब्द का सही संधि-विच्छेद क्या होगा?",
+            options: ['निः + चल', 'निश + चल', 'नि + चल', 'निस् + अचल'],
+            answer: 0,
+            explanation: "विसर्ग (ः) के बाद च या छ होने पर विसर्ग 'श्' में बदल जाता है, अतः निः + चल = निश्चल (विसर्ग संधि)।",
+            difficulty: 'Easy',
+            topic: 'संधि'
+          },
+          {
+            q: "'यथाशक्ति' में कौन-सा समास है?",
+            options: ['तत्पुरुष समास', 'अव्ययीभाव समास', 'द्विगु समास', 'कर्मधारय समास'],
+            answer: 1,
+            explanation: "जिस समास का पहला पद अव्यय और प्रधान हो, वहाँ अव्ययीभाव समास होता है। 'यथाशक्ति' का विग्रह 'शक्ति के अनुसार' है।",
+            difficulty: 'Easy',
+            topic: 'समास'
+          },
+          {
+            q: "'चक्रपाणि' शब्द में कौन-सा समास है?",
+            options: ['कर्मधारय समास', 'द्वंद्व समास', 'बहुव्रीहि समास', 'तत्पुरुष समास'],
+            answer: 2,
+            explanation: "चक्र है पाणि (हाथ) में जिसके अर्थात् भगवान विष्णु। यहाँ दोनों पद मिलकर किसी तीसरे विशेष अर्थ की ओर संकेत कर रहे हैं, अतः बहुव्रीहि समास है।",
+            difficulty: 'Easy',
+            topic: 'समास'
+          },
+          {
+            q: "'देशभक्ति' शब्द का समास-विग्रह और समास का भेद क्या होगा?",
+            options: ['देश के लिए भक्ति (संप्रदान तत्पुरुष)', 'देश से भक्ति (करण तत्पुरुष)', 'देश में भक्ति (अधिकरण तत्पुरुष)', 'देश का भक्त (संबंध तत्पुरुष)'],
+            answer: 0,
+            explanation: "'देशभक्ति' का सही विग्रह 'देश के लिए भक्ति' है, जिसमें संप्रदान कारक के चिह्न 'के लिए' का लोप है। अतः यह संप्रदान तत्पुरुष समास है।",
+            difficulty: 'Medium',
+            topic: 'समास'
+          },
+          {
+            q: "'चरण कमल बंदौ हरिराई' पंक्ति में कौन-सा अलंकार है?",
+            options: ['उपमा अलंकार', 'रूपक अलंकार', 'उत्प्रेक्षा अलंकार', 'श्लेष अलंकार'],
+            answer: 1,
+            explanation: "यहाँ उपमेय (चरण) पर उपमान (कमल) का अभेद आरोप किया गया है, इसलिए रूपक अलंकार है।",
+            difficulty: 'Easy',
+            topic: 'अलंकार'
+          },
+          {
+            q: "'तरनि तनूजा तट तमाल तरुवर बहु छाए' पंक्ति में कौन-सा अलंकार है?",
+            options: ['यमक अलंकार', 'श्लेष अलंकार', 'अनुप्रास अलंकार', 'वक्रोक्ति अलंकार'],
+            answer: 2,
+            explanation: "इस पंक्ति में 'त' वर्ण की बार-बार आवृत्ति हुई है, इसलिए यहाँ वृत्त्यानुप्रास (अनुप्रास अलंकार) है।",
+            difficulty: 'Easy',
+            topic: 'अलंकार'
+          },
+          {
+            q: "'काली घटा का घमंड घटा' पंक्ति में कौन-सा अलंकार है?",
+            options: ['यमक अलंकार', 'उपमा अलंकार', 'रूपक अलंकार', 'विभावना अलंकार'],
+            answer: 0,
+            explanation: "यहाँ 'घटा' शब्द का दो बार प्रयोग हुआ है और दोनों बार इसके अलग-अलग अर्थ हैं-- पहला 'घटा' (बादल) और दूसरा 'घटा' (कम हुआ)। अतः यमक अलंकार है।",
+            difficulty: 'Easy',
+            topic: 'अलंकार'
+          },
+          {
+            q: "'मखमल के झूल पड़े हाथी-सा टीला' में कौन-सा अलंकार है?",
+            options: ['रूपक अलंकार', 'उपमा अलंकार', 'संदेह अलंकार', 'भ्रांतिमान अलंकार'],
+            answer: 1,
+            explanation: "जहाँ वाचक शब्द (सा, सी, से, सम, सरिस) के माध्यम से उपमेय की तुलना उपमान से की जाए, वहाँ उपमा अलंकार होता है।",
+            difficulty: 'Medium',
+            topic: 'अलंकार'
+          },
+          {
+            q: "'शोक' किस रस का स्थायी भाव है?",
+            options: ['रौद्र रस', 'भयानक रस', 'करुण रस', 'शांत रस'],
+            answer: 2,
+            explanation: "करुण रस का स्थायी भाव 'शोक' होता है। रौद्र का 'क्रोध', भयानक का 'भय' तथा शांत का 'निर्वेद' स्थायी भाव है।",
+            difficulty: 'Easy',
+            topic: 'रस'
+          },
+          {
+            q: "हिंदी काव्यशास्त्र में 'नवाँ रस' किसे माना गया है?",
+            options: ['शांत रस', 'वीर रस', 'हास्य रस', 'शृंगार रस'],
+            answer: 0,
+            explanation: "भरतमुनि ने 8 रस माने थे; बाद में आचार्यों ने 'शांत रस' को 9वें रस के रूप में जोड़ा, जिसका स्थायी भाव 'निर्वेद' या 'शम' है।",
+            difficulty: 'Medium',
+            topic: 'रस'
+          },
+          {
+            q: "'शृंगार रस' का स्थायी भाव क्या होता है?",
+            options: ['उत्साह', 'रति', 'विस्मय', 'हास'],
+            answer: 1,
+            explanation: "शृंगार रस (जिसे रसराज कहा जाता है) का स्थायी भाव 'रति' (प्रेम) है।",
+            difficulty: 'Easy',
+            topic: 'रस'
+          },
+          {
+            q: "'सोरठा' छंद के प्रत्येक चरण (विषम व सम) में क्रमशः कितनी मात्राएँ होती हैं?",
+            options: ['13 और 11', '16 और 16', '11 और 13', '12 और 7'],
+            answer: 2,
+            explanation: "सोरठा अर्धसम मात्रिक छंद है और दोहा का ठीक उल्टा होता है। इसके प्रथम व तृतीय चरण में 11-11 तथा द्वितीय व चतुर्थ चरण में 13-13 मात्राएँ होती हैं।",
+            difficulty: 'Easy',
+            topic: 'छंद'
+          },
+          {
+            q: "'कुंडलिया' छंद किन दो छंदों के मेल से बनता है?",
+            options: ['दोहा और रोला', 'दोहा और चौपाई', 'सोरठा और रोला', 'बरवै और छप्पय'],
+            answer: 0,
+            explanation: "कुंडलिया एक विषम मात्रिक छंद है जिसमें 6 चरण होते हैं। इसके प्रारंभिक 2 चरण 'दोहा' के तथा अंतिम 4 चरण 'रोला' के होते हैं।",
+            difficulty: 'Medium',
+            topic: 'छंद'
+          },
+          {
+            q: "'चौपाई' के प्रत्येक चरण में कितनी मात्राएँ होती हैं?",
+            options: ['13', '16', '24', '28'],
+            answer: 1,
+            explanation: "चौपाई एक सम मात्रिक छंद है। इसके चार चरण होते हैं और प्रत्येक चरण में 16-16 मात्राएँ होती हैं।",
+            difficulty: 'Easy',
+            topic: 'छंद'
+          },
+          {
+            q: "'अक्षि' तत्सम शब्द का सही तद्भव रूप क्या है?",
+            options: ['अक्षर', 'अक्सी', 'आँख', 'अंक'],
+            answer: 2,
+            explanation: "'अक्षि' संस्कृत का तत्सम शब्द है, जिसका तद्भव रूप 'आँख' होता है।",
+            difficulty: 'Easy',
+            topic: 'तत्सम-तद्भव'
+          },
+          {
+            q: "निम्नलिखित में से कौन-सा शब्द 'तत्सम' है?",
+            options: ['आम्र', 'कान', 'दाँत', 'हाथ'],
+            answer: 0,
+            explanation: "'आम्र' (तद्भव: आम) तत्सम शब्द है। जबकि कान (कर्ण), दाँत (दंत) और हाथ (हस्त) तद्भव शब्द हैं।",
+            difficulty: 'Easy',
+            topic: 'तत्सम-तद्भव'
+          },
+          {
+            q: "'गोधूम' शब्द का सही तद्भव रूप क्या होगा?",
+            options: ['गोबर', 'गेहूँ', 'गाय', 'गोद'],
+            answer: 1,
+            explanation: "'गोधूम' तत्सम शब्द है और इसका तद्भव रूप 'गेहूँ' होता है।",
+            difficulty: 'Medium',
+            topic: 'तत्सम-तद्भव'
+          },
+          {
+            q: "'तिमिर' शब्द का सही विलोम शब्द कौन-सा है?",
+            options: ['अंधकार', 'रात्रि', 'आलोक', 'किरण'],
+            answer: 2,
+            explanation: "'तिमिर' का अर्थ अंधकार होता है, अतः इसका सटीक विलोम 'आलोक' (प्रकाश) है।",
+            difficulty: 'Easy',
+            topic: 'विलोम शब्द'
+          },
+          {
+            q: "'जंगम' का विलोम शब्द क्या है?",
+            options: ['स्थावर', 'सचल', 'चंचल', 'स्थिरता'],
+            answer: 0,
+            explanation: "'जंगम' (जो चल-फिर सके) का सही विलोम शब्द 'स्थावर' (एक जगह स्थिर रहने वाला) है।",
+            difficulty: 'Medium',
+            topic: 'विलोम शब्द'
+          },
+          {
+            q: "'अनभिज्ञ' का सही विलोम शब्द चुनें:",
+            options: ['अज्ञ', 'अभिज्ञ', 'विज्ञहीन', 'मूर्ख'],
+            answer: 1,
+            explanation: "'अनभिज्ञ' (न जानने वाला) का सही विलोम 'अभिज्ञ' (जानने वाला) होता है।",
+            difficulty: 'Difficult',
+            topic: 'विलोम शब्द'
+          },
+          {
+            q: "निम्नलिखित में से कौन-सा शब्द 'कमल' का पर्यायवाची नहीं है?",
+            options: ['अरविंद', 'राजीव', 'जलद', 'पंकज'],
+            answer: 2,
+            explanation: "अरविंद, राजीव और पंकज कमल के पर्यायवाची हैं, जबकि 'जलद' (जल देने वाला) बादल का पर्यायवाची है।",
+            difficulty: 'Easy',
+            topic: 'पर्यायवाची'
+          },
+          {
+            q: "'अरण्य' शब्द का पर्यायवाची कौन-सा है?",
+            options: ['विपिन', 'सरोवर', 'उद्यान', 'उपवन'],
+            answer: 0,
+            explanation: "'अरण्य' का अर्थ जंगल/वन होता है। इसके प्रमुख पर्यायवाची विपिन, कानन, वन और कांतार हैं।",
+            difficulty: 'Medium',
+            topic: 'पर्यायवाची'
+          },
+          {
+            q: "'अश्व' का पर्यायवाची शब्द इनमें से कौन-सा नहीं है?",
+            options: ['घोटक', 'तुरंग', 'हय', 'गज'],
+            answer: 3,
+            explanation: "घोटक, तुरंग, हय और बाजि 'अश्व' (घोड़ा) के पर्यायवाची हैं, जबकि 'गज' हाथी का पर्यायवाची है।",
+            difficulty: 'Easy',
+            topic: 'पर्यायवाची'
+          },
+          {
+            q: "'ईद का चाँद होना' मुहावरे का सही अर्थ क्या है?",
+            options: ['बहुत दिनों बाद दिखाई देना', 'बहुत सुंदर होना', 'नाराज़ हो जाना', 'धोखा देना'],
+            answer: 0,
+            explanation: "ईद का चाँद साल में एक बार विशेष रूप से दिखता है, इसलिए 'ईद का चाँद होना' का अर्थ 'बहुत दिनों बाद दिखाई देना' है।",
+            difficulty: 'Easy',
+            topic: 'मुहावरे एवं लोकोक्तियाँ'
+          },
+          {
+            q: "'ऊँट के मुँह में जीरा' लोकोक्ति का सही अर्थ क्या है?",
+            options: ['अधिक भोजन करना', 'बहुत अधिक आवश्यकता में बहुत कम वस्तु मिलना', 'पशु पर दया करना', 'असंभव कार्य होना'],
+            answer: 1,
+            explanation: "ऊँट जैसे विशाल प्राणी के लिए जीरे की मात्रा अत्यंत तुच्छ है, अतः इसका अर्थ बड़ी आवश्यकता के लिए अत्यंत अल्प वस्तु मिलना है।",
+            difficulty: 'Easy',
+            topic: 'मुहावरे एवं लोकोक्तियाँ'
+          },
+          {
+            q: "'अंधेर नगरी' नाटक के रचयिता कौन हैं?",
+            options: ['जयशंकर प्रसाद', 'प्रेमचंद', 'भारतेंदु हरिश्चंद्र', 'मोहन राकेश'],
+            answer: 2,
+            explanation: "'अंधेर नगरी' (1881) भारतेंदु हरिश्चंद्र द्वारा रचित एक अत्यंत प्रसिद्ध प्रहसन (व्यंग्यात्मक नाटक) है।",
+            difficulty: 'Easy',
+            topic: 'हिंदी साहित्य'
+          },
+          {
+            q: "'गोदान' उपन्यास के लेखक कौन हैं?",
+            options: ['मुंशी प्रेमचंद', 'फणीश्वरनाथ रेणु', 'यशपाल', 'भगवतीचरण वर्मा'],
+            answer: 0,
+            explanation: "'गोदान' (1936) मुंशी प्रेमचंद का कालजयी उपन्यास है, जिसे भारतीय किसान जीवन का महाकाव्य कहा जाता है।",
+            difficulty: 'Easy',
+            topic: 'हिंदी साहित्य'
+          },
+          {
+            q: "'कामायनी' महाकाव्य के रचयिता कौन हैं?",
+            options: ['सुमित्रानंदन पंत', 'जयशंकर प्रसाद', 'सूर्यकांत त्रिपाठी निराला', 'महादेवी वर्मा'],
+            answer: 1,
+            explanation: "'कामायनी' छायावाद के प्रवर्तक जयशंकर प्रसाद द्वारा रचित 15 सर्गों का प्रसिद्ध महाकाव्य है।",
+            difficulty: 'Easy',
+            topic: 'हिंदी साहित्य'
+          },
+          {
+            q: "हिंदी भाषा के लिए प्रथम 'ज्ञानपीठ पुरस्कार' (1968) किस कवि को प्रदान किया गया था?",
+            options: ['रामधारी सिंह दिनकर', 'महादेवी वर्मा', 'सुमित्रानंदन पंत', 'अज्ञेय'],
+            answer: 2,
+            explanation: "सुमित्रानंदन पंत को 1968 में उनके काव्य संकलन 'चिदंबरा' के लिए हिंदी का पहला ज्ञानपीठ पुरस्कार मिला था।",
+            difficulty: 'Medium',
+            topic: 'पुरस्कार'
+          },
+          {
+            q: "रामधारी सिंह 'दिनकर' को उनकी किस रचना पर ज्ञानपीठ पुरस्कार (1972) प्राप्त हुआ था?",
+            options: ['उर्वशी', 'कुरुक्षेत्र', 'रश्मिरथी', 'हुंकार'],
+            answer: 0,
+            explanation: "रामधारी सिंह 'दिनकर' को 1972 में उनके प्रसिद्ध गीति-नाट्य/काव्य 'उर्वशी' के लिए भारतीय ज्ञानपीठ पुरस्कार मिला था।",
+            difficulty: 'Medium',
+            topic: 'पुरस्कार'
+          },
+          {
+            q: "निम्नलिखित में से शुद्ध वर्तनी वाला शब्द चुनें:",
+            options: ['कवियित्री', 'कवयित्री', 'कवीयत्री', 'कवियत्री'],
+            answer: 1,
+            explanation: "'कवि' का शुद्ध स्त्रीलिंग रूप 'कवयित्री' होता है। यह UPSI और UPP परीक्षाओं में सर्वाधिक बार पूछा जाने वाला प्रश्न है।",
+            difficulty: 'Easy',
+            topic: 'वर्तनी शुद्धि'
+          },
+          {
+            q: "निम्नलिखित में से किस शब्द की वर्तनी पूर्णतः शुद्ध है?",
+            options: ['उज्वल', 'उज्जवल', 'उज्ज्वल', 'उजज्वल'],
+            answer: 2,
+            explanation: "'उत् + ज्वल' की व्यंजन संधि से शुद्ध शब्द 'उज्ज्वल' बनता है, जिसमें दोनों 'ज' आधे (ज्व) होते हैं।",
+            difficulty: 'Medium',
+            topic: 'वर्तनी शुद्धि'
+          },
+          {
+            q: "निम्नलिखित वाक्यों में से शुद्ध वाक्य का चयन कीजिए:",
+            options: ['श्रीकृष्ण के अनेक नाम हैं।', 'श्रीकृष्ण के अनेकों नाम हैं।', 'मैं तेरे को बता दूँगा।', 'वह सब लोग घर गए।'],
+            answer: 0,
+            explanation: "'अनेक' स्वयं में बहुवचन शब्द है, इसलिए 'अनेकों' का प्रयोग अशुद्ध है। अतः 'श्रीकृष्ण के अनेक नाम हैं।' पूर्णतः शुद्ध वाक्य है।",
+            difficulty: 'Easy',
+            topic: 'वाक्य शुद्धि'
+          },
+          {
+            q: "निम्नलिखित में से कौन-सा वाक्य व्याकरण की दृष्टि से शुद्ध है?",
+            options: ['मैंने हस्ताक्षर कर दिया।', 'उसके प्राण निकल गए।', 'बाघ और बकरी एक घाट में पानी पीती हैं।', 'यह मेरा पुस्तक है।'],
+            answer: 1,
+            explanation: "'प्राण' नित्य बहुवचन पुल्लिंग शब्द है, इसलिए 'उसके प्राण निकल गए।' शुद्ध वाक्य है। 'हस्ताक्षर' भी बहुवचन है ('कर दिए' शुद्ध होगा)।",
+            difficulty: 'Medium',
+            topic: 'वाक्य शुद्धि'
+          },
+          {
+            q: "भारतीय संविधान के किस अनुच्छेद में संघ की राजभाषा हिंदी और लिपि देवनागरी घोषित की गई है?",
+            options: ['अनुच्छेद 344', 'अनुच्छेद 348', 'अनुच्छेद 343', 'अनुच्छेद 351'],
+            answer: 2,
+            explanation: "संविधान के भाग 17 में अनुच्छेद 343(1) के अनुसार संघ की राजभाषा हिंदी और लिपि देवनागरी होगी।",
+            difficulty: 'Easy',
+            topic: 'राजभाषा/संविधान'
+          },
+          {
+            q: "भारतीय संविधान में हिंदी भाषा के प्रचार-प्रसार और विकास के निर्देश किस अनुच्छेद में दिए गए हैं?",
+            options: ['अनुच्छेद 351', 'अनुच्छेद 345', 'अनुच्छेद 346', 'अनुच्छेद 350'],
+            answer: 0,
+            explanation: "अनुच्छेद 351 में संघ का यह कर्तव्य निर्धारित किया गया है कि वह हिंदी भाषा का प्रसार बढ़ाए और उसका विकास करे।",
+            difficulty: 'Medium',
+            topic: 'राजभाषा/संविधान'
+          }
+        ]
+      },
+      {
+        id: 'upp-hindi-mini',
+        badge: 'Mini Mock • UPP/UPSI',
+        title: 'सामान्य हिन्दी स्पेशल टेस्ट',
+        description: 'विलोम, पर्यायवाची, समास, संधि और वर्तनी पर आधारित महत्वपूर्ण प्रश्न।',
+        durationMinutes: 5,
+        subject: 'हिन्दी',
+        color: 'saffron',
+        questions: [
+          {
+            q: '"आँख का तारा होना" मुहावरे का सही अर्थ क्या है?',
+            options: ['बहुत प्यारा होना', 'बहुत गुस्सा होना', 'दिखाई न देना', 'चालाक होना'],
+            answer: 0,
+            explanation: '"आँख का तारा होना" एक प्रसिद्ध मुहावरा है जिसका अर्थ "अत्यधिक प्रिय या बहुत प्यारा होना" होता है।'
+          },
+          {
+            q: '"कमल" का पर्यायवाची शब्द इनमें से कौन-सा नहीं है?',
+            options: ['पंकज', 'जलज', 'अंबुज', 'वारिद'],
+            answer: 3,
+            explanation: 'पंकज, जलज और अंबुज "कमल" के पर्यायवाची हैं, जबकि "वारिद" (पानी देने वाला) बादल का पर्यायवाची है।'
+          },
+          {
+            q: '"विद्या + आलय" से मिलकर बनने वाला शब्द "विद्यालय" किस संधि का उदाहरण है?',
+            options: ['गुण संधि', 'दीर्घ स्वर संधि', 'वृद्धि संधि', 'यण संधि'],
+            answer: 1,
+            explanation: 'आ + आ = आ होने के कारण यहाँ दीर्घ स्वर संधि है।'
+          },
+          {
+            q: '"नीलकमल" में कौन-सा समास है?',
+            options: ['द्वंद्व समास', 'तत्पुरुष समास', 'कर्मधारय समास', 'द्विगु समास'],
+            answer: 2,
+            explanation: 'नीला है जो कमल -- यहाँ विशेषण और विशेष्य का संबंध होने से कर्मधारय समास है।'
+          },
+          {
+            q: 'इनमें से शुद्ध वर्तनी वाला शब्द चुनें:',
+            options: ['कवयित्री', 'कवियत्री', 'कवीयत्री', 'कवयत्री'],
+            answer: 0,
+            explanation: '"कवि" का स्त्रीलिंग और शुद्ध वर्तनी वाला शब्द "कवयित्री" होता है। यह UPP/UPSI में बार-बार पूछा जाता है।'
+          }
+        ]
+      },
+      {
+        id: 'upp-gk-special',
+        badge: 'Mini Mock • UP Special',
+        title: 'GK व उत्तर प्रदेश विशेष टेस्ट',
+        description: 'UPP और राज्य परीक्षाओं के लिए UP GK, इतिहास और भूगोल के टॉप प्रश्न।',
+        durationMinutes: 5,
+        subject: 'GK / UP Special',
+        color: 'navy',
+        questions: [
+          {
+            q: 'उत्तर प्रदेश का राजकीय पक्षी कौन-सा है?',
+            options: ['मोर', 'सारस (क्रौंच)', 'तोता', 'हंस'],
+            answer: 1,
+            explanation: 'उत्तर प्रदेश का राजकीय पक्षी सारस (क्रौंच) है, जबकि राजकीय पशु बारहसिंगा है।'
+          },
+          {
+            q: 'उत्तर प्रदेश में क्षेत्रफल की दृष्टि से सबसे बड़ा जिला कौन-सा है?',
+            options: ['प्रयागराज', 'लखीमपुर खीरी', 'सोनभद्र', 'हरदोई'],
+            answer: 1,
+            explanation: 'लखीमपुर खीरी उत्तर प्रदेश का सबसे बड़ा जिला है (क्षेत्रफल लगभग 7,680 वर्ग किमी)।'
+          },
+          {
+            q: 'प्रसिद्ध "ताजमहल" उत्तर प्रदेश के किस शहर में स्थित है?',
+            options: ['लखनऊ', 'कानपुर', 'आगरा', 'वाराणसी'],
+            answer: 2,
+            explanation: 'ताजमहल आगरा में यमुना नदी के तट पर स्थित है, इसे मुगल शासक शाहजहाँ ने बनवाया था।'
+          },
+          {
+            q: 'भारत का प्रथम स्वतंत्रता संग्राम (1857 की क्रांति) उत्तर प्रदेश के किस शहर से प्रारंभ हुआ?',
+            options: ['मेरठ', 'झाँसी', 'कानपुर', 'बरेली'],
+            answer: 0,
+            explanation: '10 मई 1857 को मेरठ छावनी से 1857 की क्रांति की औपचारिक शुरुआत हुई थी।'
+          },
+          {
+            q: 'उत्तर प्रदेश पुलिस का मुख्यालय (DGP HQ) कहाँ स्थित है?',
+            options: ['प्रयागराज', 'लखनऊ', 'आगरा', 'नोएडा'],
+            answer: 1,
+            explanation: 'उत्तर प्रदेश पुलिस मुख्यालय (सिग्नेचर बिल्डिंग) लखनऊ में स्थित है।'
+          }
+        ]
+      },
+      {
+        id: 'upsi-moolvidhi',
+        badge: 'UPSI Special • Law',
+        title: 'मूलविधि एवं भारतीय संविधान टेस्ट',
+        description: 'UPSI परीक्षा के लिए भारतीय संविधान के अनुच्छेद और कानून संबंधी प्रश्न।',
+        durationMinutes: 5,
+        subject: 'मूलविधि / संविधान',
+        color: 'blue',
+        questions: [
+          {
+            q: 'भारतीय संविधान में "मौलिक अधिकार" किस भाग में वर्णित हैं?',
+            options: ['भाग 2', 'भाग 3', 'भाग 4', 'भाग 5'],
+            answer: 1,
+            explanation: 'मौलिक अधिकार संविधान के भाग 3 (अनुच्छेद 12 से 35 तक) में वर्णित हैं।'
+          },
+          {
+            q: 'संविधान के किस अनुच्छेद को डॉ. भीमराव अंबेडकर ने "संविधान की आत्मा" कहा है?',
+            options: ['अनुच्छेद 14', 'अनुच्छेद 19', 'अनुच्छेद 21', 'अनुच्छेद 32'],
+            answer: 3,
+            explanation: 'अनुच्छेद 32 (संवैधानिक उपचारों का अधिकार) को डॉ. अंबेडकर ने संविधान की आत्मा और हृदय कहा था।'
+          },
+          {
+            q: 'भारतीय संविधान की प्रस्तावना में "समाजवादी", "पंथनिरपेक्ष" और "अखंडता" शब्द किस संशोधन द्वारा जोड़े गए?',
+            options: ['42वां संशोधन (1976)', '44वां संशोधन (1978)', '73वां संशोधन (1992)', '86वां संशोधन (2002)'],
+            answer: 0,
+            explanation: '42वें संविधान संशोधन अधिनियम, 1976 (लघु संविधान) द्वारा ये तीन शब्द प्रस्तावना में जोड़े गए।'
+          },
+          {
+            q: 'भारत में सूचना का अधिकार (RTI) अधिनियम किस वर्ष लागू हुआ?',
+            options: ['2002', '2005', '2008', '2010'],
+            answer: 1,
+            explanation: 'सूचना का अधिकार अधिनियम (RTI Act) 2005 में लागू हुआ था।'
+          },
+          {
+            q: 'भारतीय संविधान में "राज्य के नीति निदेशक तत्व" किस देश के संविधान से लिए गए हैं?',
+            options: ['अमेरिका', 'ब्रिटेन', 'आयरलैंड', 'कनाडा'],
+            answer: 2,
+            explanation: 'नीति निदेशक तत्व (DPSP - भाग 4) आयरलैंड के संविधान से लिए गए हैं।'
+          }
+        ]
+      },
+      {
+        id: 'upp-maths-reasoning',
+        badge: 'Mini Mock • Maths & Reasoning',
+        title: 'गणित एवं रीजनिंग बूस्टर टेस्ट',
+        description: 'तेज़ गणना, प्रतिशत, औसत और तार्किक प्रश्नों का अभ्यास सेट।',
+        durationMinutes: 6,
+        subject: 'Maths / Reasoning',
+        color: 'emerald',
+        questions: [
+          {
+            q: 'यदि किसी संख्या का 20% = 50 है, तो वह संख्या क्या होगी?',
+            options: ['200', '250', '300', '150'],
+            answer: 1,
+            explanation: '20% = 50 ⇒ 1% = 2.5 ⇒ 100% = 250।'
+          },
+          {
+            q: 'श्रेणी को पूरा करें: 2, 6, 12, 20, 30, ?',
+            options: ['40', '42', '44', '46'],
+            answer: 1,
+            explanation: 'अंतर क्रमशः +4, +6, +8, +10 है। अगला अंतर +12 होगा: 30 + 12 = 42।'
+          },
+          {
+            q: '10, 20, 30, 40 और 50 का औसत क्या होगा?',
+            options: ['25', '30', '35', '40'],
+            answer: 1,
+            explanation: 'समान अंतर वाली संख्याओं का औसत बीच की संख्या होती है: (10+20+30+40+50)/5 = 30।'
+          },
+          {
+            q: 'एक वस्तु ₹500 में खरीदकर ₹600 में बेची गई। लाभ प्रतिशत कितना है?',
+            options: ['15%', '20%', '25%', '10%'],
+            answer: 1,
+            explanation: 'लाभ = ₹100। लाभ % = (100 / 500) × 100 = 20%।'
+          },
+          {
+            q: 'यदि A = 1, B = 2 हो, तो "CAT" का मान क्या होगा?',
+            options: ['22', '24', '26', '28'],
+            answer: 1,
+            explanation: 'C(3) + A(1) + T(20) = 24।'
+          }
+        ]
+      }
+    ];
+
+    // ==================== DATA: NOTES & PDFs ====================
+    const NOTES_DATA = [
+      { id: 1, title: 'UP Police Constable पिछले 5 वर्ष के PYQ हल सहित', category: 'UPP Special', badge: 'Free PDFs', pages: '48 पेज', desc: 'UPP परीक्षा के सभी पुराने प्रश्न-पत्र विस्तृत हल और उत्तर कुंजी के साथ।' },
+      { id: 2, title: 'उत्तर प्रदेश स्पेशल GK संपूर्ण वन-लाइनर नोट्स', category: 'UPP Special', badge: 'Free PDFs', pages: '32 पेज', desc: 'UP का इतिहास, भूगोल, नदियाँ, मेले, उद्योग और महत्वपूर्ण योजनाएं एक ही PDF में।' },
+      { id: 3, title: 'UPSI मूलविधि (IPC, CrPC & नए कानून) क्रैश नोट्स', category: 'Mool Vidhi', badge: 'UPSI Special', pages: '54 पेज', desc: 'UPSI के लिए सभी प्रमुख धाराओं और नए कानूनों का सरल हिन्दी संकलन।' },
+      { id: 4, title: 'भारतीय संविधान: महत्वपूर्ण अनुच्छेद व संशोधन', category: 'Mool Vidhi', badge: 'Free PDFs', pages: '28 पेज', desc: 'अनुच्छेद 1 से 395 तक परीक्षा में सबसे अधिक पूछे जाने वाले सभी अनुच्छेद और संशोधन।' },
+      { id: 5, title: 'सामान्य हिन्दी व्याकरण संपूर्ण हैंडरिटन नोट्स', category: 'Hindi Notes', badge: 'Free PDFs', pages: '60 पेज', desc: 'वर्णमाला, संधि, समास, रस, छंद, अलंकार और साहित्य सहित पूरा कोर्स।' },
+      { id: 6, title: 'विलोम, पर्यायवाची व मुहावरे (500+ टॉप संग्रह)', category: 'Hindi Notes', badge: 'Free PDFs', pages: '22 पेज', desc: 'UPP और UPSI में बार-बार रिपीट होने वाले शब्दावली प्रश्न।' }
+    ];
+
+    // ==================== DEFAULT DAILY TASKS ====================
+    const DEFAULT_TASKS = [
+      { id: 't1', text: '1 सामान्य हिन्दी Mini Mock दें और गलतियाँ लिखें', done: false },
+      { id: 't2', text: 'UP स्पेशल GK के 50 वन-लाइनर रिवाइज़ करें', done: false },
+      { id: 't3', text: 'मूलविधि / संविधान के 10 महत्वपूर्ण अनुच्छेद याद करें', done: false },
+      { id: 't4', text: 'रीजनिंग के 25 प्रश्नों का टाइमर लगाकर अभ्यास करें', done: false },
+      { id: 't5', text: 'पिछले साल के प्रश्न-पत्र (PYQ) से 1 सेट हल करें', done: false }
+    ];
+
+    // ==================== STATE ====================
+    let currentTest = null;
+    let currentQuestionIndex = 0;
+    let userAnswers = [];
+    let timerInterval = null;
+    let secondsRemaining = 0;
+    let activeNoteTitle = '';
+
+    // ==================== STORAGE HELPERS ====================
+    function getSavedResults() {
+      try { return JSON.parse(localStorage.getItem('dwivedi_results') || '[]'); }
+      catch { return []; }
+    }
+    function saveResults(list) {
+      localStorage.setItem('dwivedi_results', JSON.stringify(list));
+    }
+    function getDailyTasks() {
+      try {
+        const stored = localStorage.getItem('dwivedi_daily_tasks');
+        return stored ? JSON.parse(stored) : DEFAULT_TASKS;
+      } catch { return DEFAULT_TASKS; }
+    }
+    function saveDailyTasks(tasks) {
+      localStorage.setItem('dwivedi_daily_tasks', JSON.stringify(tasks));
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tabId, optionalNoteFilter = null) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      // Update Desktop Nav active styling
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.className = 'nav-tab px-4 py-2 rounded-lg text-sm font-bold transition flex items-center gap-2 whitespace-nowrap bg-saffron-500 text-white shadow';
+        } else {
+          btn.className = 'nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap text-slate-300 hover:text-white hover:bg-navy-800';
+        }
+      });
+
+      // Update Mobile Nav active styling
+      document.querySelectorAll('.mobile-nav-tab').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.className = 'mobile-nav-tab w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-3 bg-saffron-500 text-white';
+        } else {
+          btn.className = 'mobile-nav-tab w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3 text-slate-300 hover:bg-navy-800';
+        }
+      });
+
+      if (optionalNoteFilter) filterNotes(optionalNoteFilter);
+      if (tabId === 'results') renderResultsTab();
+      if (tabId === 'home') updateSummaryWidgets();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobile-menu');
+      if (typeof forceState === 'boolean') {
+        menu.classList.toggle('hidden', !forceState);
+      } else {
+        menu.classList.toggle('hidden');
+      }
+    }
+
+    // ==================== TOAST ====================
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    // ==================== RENDER MOCK TEST CARDS ====================
+    window.renderTestCards = renderTestCards;
+    function renderTestCards() {
+      const grid = document.getElementById('test-cards-grid');
+      grid.innerHTML = [...MOCK_TESTS, ...CLOUD_TESTS].map(test => `
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wide bg-saffron-50 text-saffron-700 border border-saffron-200 px-3 py-1 rounded-full">${test.badge}</span>
+              <span class="text-xs font-semibold text-slate-500 flex items-center gap-1"><i class="fa-regular fa-clock"></i> ${test.durationMinutes} मिनट</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-navy-900">${test.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">${test.description}</p>
+            <div class="flex flex-wrap gap-2 pt-1 text-xs font-semibold text-slate-600">
+              <span class="bg-slate-100 px-2.5 py-1 rounded-lg">${test.questions.length} प्रश्न</span>
+              <span class="bg-slate-100 px-2.5 py-1 rounded-lg">${test.questions.length * 2} अंक</span>
+              <span class="bg-slate-100 px-2.5 py-1 rounded-lg">विषय: ${test.subject}</span>
+            </div>
+          </div>
+          <button onclick="startTest('${test.id}')" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-saffron-500 text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-sm">
+            टेस्ट शुरू करें <i class="fa-solid fa-play text-xs"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // ==================== QUIZ ENGINE ====================
+    function startTest(testId) {
+      currentTest = [...MOCK_TESTS, ...CLOUD_TESTS].find(t => t.id === testId);
+      if (!currentTest) return;
+      currentQuestionIndex = 0;
+      userAnswers = new Array(currentTest.questions.length).fill(null);
+      secondsRemaining = currentTest.durationMinutes * 60;
+
+      document.getElementById('test-list-view').classList.add('hidden');
+      document.getElementById('test-result-view').classList.add('hidden');
+      document.getElementById('test-runner-view').classList.remove('hidden');
+
+      document.getElementById('active-test-badge').textContent = currentTest.badge;
+      document.getElementById('active-test-title').textContent = currentTest.title;
+
+      renderQuestion();
+      renderPalette();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        secondsRemaining--;
+        updateTimerDisplay();
+        if (secondsRemaining <= 0) {
+          clearInterval(timerInterval);
+          showToast('समय समाप्त! आपका टेस्ट स्वतः सबमिट हो रहा है।');
+          submitTest();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(secondsRemaining / 60)).padStart(2, '0');
+      const s = String(secondsRemaining % 60).padStart(2, '0');
+      document.getElementById('quiz-timer').textContent = `${m}:${s}`;
+    }
+
+    function renderQuestion() {
+      const qObj = currentTest.questions[currentQuestionIndex];
+      document.getElementById('question-counter').textContent = `प्रश्न ${currentQuestionIndex + 1} / ${currentTest.questions.length}${qObj.topic ? ` • ${qObj.topic}` : ''}${qObj.difficulty ? ` (${qObj.difficulty})` : ''}`;
+      document.getElementById('question-text').textContent = `${currentQuestionIndex + 1}. ${qObj.q}`;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('options-container').innerHTML = qObj.options.map((opt, idx) => {
+        const selected = userAnswers[currentQuestionIndex] === idx;
+        return `
+          <button onclick="selectAnswer(${idx})" class="w-full text-left p-4 rounded-2xl border-2 transition flex items-center gap-3 ${
+            selected
+              ? 'border-navy-800 bg-navy-50 text-navy-900 font-bold'
+              : 'border-slate-200 hover:border-saffron-400 hover:bg-saffron-50/40 text-slate-800 font-medium'
+          }">
+            <span class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${
+              selected ? 'bg-navy-900 text-white' : 'bg-slate-100 text-slate-600'
+            }">${letters[idx]}</span>
+            <span class="text-sm sm:text-base">${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('prev-q-btn').disabled = currentQuestionIndex === 0;
+      const nextBtn = document.getElementById('next-q-btn');
+      if (currentQuestionIndex === currentTest.questions.length - 1) {
+        nextBtn.innerHTML = 'सबमिट करें <i class="fa-solid fa-check ml-1"></i>';
+        nextBtn.onclick = openSubmitModal;
+      } else {
+        nextBtn.innerHTML = 'अगला <i class="fa-solid fa-arrow-right ml-1"></i>';
+        nextBtn.onclick = nextQuestion;
+      }
+      renderPalette();
+    }
+
+    function renderPalette() {
+      document.getElementById('question-palette').innerHTML = currentTest.questions.map((_, idx) => {
+        const isCurrent = idx === currentQuestionIndex;
+        const isAnswered = userAnswers[idx] !== null;
+        let cls = 'bg-slate-100 border border-slate-300 text-slate-700';
+        if (isAnswered) cls = 'bg-emerald-500 text-white border border-emerald-600';
+        if (isCurrent) cls = 'bg-navy-900 text-white ring-2 ring-saffron-400';
+        return `<button onclick="goToQuestion(${idx})" class="h-10 rounded-xl font-bold text-sm transition ${cls}">${idx + 1}</button>`;
+      }).join('');
+    }
+
+    function selectAnswer(idx) {
+      userAnswers[currentQuestionIndex] = idx;
+      renderQuestion();
+    }
+    function clearCurrentAnswer() {
+      userAnswers[currentQuestionIndex] = null;
+      renderQuestion();
+    }
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        renderQuestion();
+      }
+    }
+    function nextQuestion() {
+      if (currentQuestionIndex < currentTest.questions.length - 1) {
+        currentQuestionIndex++;
+        renderQuestion();
+      }
+    }
+    function goToQuestion(idx) {
+      currentQuestionIndex = idx;
+      renderQuestion();
+    }
+
+    function openSubmitModal() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      document.getElementById('submit-modal-summary').textContent = `आपने ${currentTest.questions.length} में से ${answered} प्रश्नों का उत्तर दिया है।`;
+      document.getElementById('submit-modal').classList.remove('hidden');
+    }
+    function closeSubmitModal() {
+      document.getElementById('submit-modal').classList.add('hidden');
+    }
+
+    function exitTest() {
+      clearInterval(timerInterval);
+      currentTest = null;
+      document.getElementById('test-runner-view').classList.add('hidden');
+      document.getElementById('test-result-view').classList.add('hidden');
+      document.getElementById('test-list-view').classList.remove('hidden');
+    }
+
+    function submitTest() {
+      closeSubmitModal();
+      clearInterval(timerInterval);
+
+      let correct = 0, wrong = 0, skipped = 0;
+      currentTest.questions.forEach((q, idx) => {
+        if (userAnswers[idx] === null) skipped++;
+        else if (userAnswers[idx] === q.answer) correct++;
+        else wrong++;
+      });
+
+      const totalMarks = currentTest.questions.length * 2;
+      const rawScore = (correct * 2) - (wrong * 0.5);
+      const score = Math.max(0, Number(rawScore.toFixed(2)));
+      const attempted = correct + wrong;
+      const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+      const percent = Math.round((score / totalMarks) * 100);
+
+      // Save attempt to localStorage
+      const saved = getSavedResults();
+      saved.unshift({
+        id: Date.now(),
+        testTitle: currentTest.title,
+        subject: currentTest.subject,
+        score,
+        totalMarks,
+        percent,
+        correct,
+        wrong,
+        skipped,
+        accuracy,
+        date: new Date().toLocaleString('hi-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+      });
+      saveResults(saved);
+      updateSummaryWidgets();
+
+      // Render Result View
+      document.getElementById('test-runner-view').classList.add('hidden');
+      document.getElementById('test-result-view').classList.remove('hidden');
+      document.getElementById('result-test-title').textContent = currentTest.title;
+      document.getElementById('res-score').textContent = `${score} / ${totalMarks}`;
+      document.getElementById('res-accuracy').textContent = `${accuracy}%`;
+      document.getElementById('res-correct-wrong').textContent = `${correct} / ${wrong}`;
+      document.getElementById('res-skipped').textContent = `${skipped}`;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('result-review-list').innerHTML = currentTest.questions.map((q, idx) => {
+        const ua = userAnswers[idx];
+        const isCorrect = ua === q.answer;
+        const isSkipped = ua === null;
+        let statusBadge = '<span class="text-xs font-bold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">छोड़ा गया</span>';
+        let borderCls = 'border-slate-200';
+        if (!isSkipped && isCorrect) {
+          statusBadge = '<span class="text-xs font-bold bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-full">सही उत्तर (+2)</span>';
+          borderCls = 'border-emerald-300';
+        } else if (!isSkipped && !isCorrect) {
+          statusBadge = '<span class="text-xs font-bold bg-rose-100 text-rose-700 px-2.5 py-1 rounded-full">गलत उत्तर (-0.5)</span>';
+          borderCls = 'border-rose-300';
+        }
+        return `
+          <div class="bg-white rounded-2xl p-5 border ${borderCls} shadow-sm space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="font-bold text-slate-900 text-sm sm:text-base">${idx + 1}. ${q.q}</div>
+              <div class="shrink-0">${statusBadge}</div>
+            </div>
+            <div class="text-xs sm:text-sm space-y-1">
+              <div><span class="text-slate-500">आपका उत्तर:</span> <span class="font-bold ${isSkipped ? 'text-slate-500' : isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${isSkipped ? 'कोई उत्तर नहीं' : `${letters[ua]}. ${q.options[ua]}`}</span></div>
+              <div><span class="text-slate-500">सही उत्तर:</span> <span class="font-bold text-emerald-700">${letters[q.answer]}. ${q.options[q.answer]}</span></div>
+            </div>
+            <div class="bg-navy-50 rounded-xl p-3 text-xs sm:text-sm text-navy-900 leading-relaxed">
+              <strong class="text-navy-800"><i class="fa-solid fa-circle-info mr-1 text-saffron-500"></i> व्याख्या:</strong> ${q.explanation}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('आपका परिणाम "मेरे रिजल्ट्स" में सेव हो गया है!');
+    }
+
+    // ==================== NOTES & PDFs ====================
+    function filterNotes(category) {
+      document.querySelectorAll('.note-filter-btn').forEach(btn => {
+        if (btn.dataset.cat === category) {
+          btn.className = 'note-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-navy-900 text-white shadow';
+        } else {
+          btn.className = 'note-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-white border border-slate-200 text-slate-600 hover:border-navy-700';
+        }
+      });
+
+      const list = category === 'All'
+        ? NOTES_DATA
+        : category === 'Free PDFs'
+          ? NOTES_DATA.filter(n => n.badge === 'Free PDFs')
+          : NOTES_DATA.filter(n => n.category === category);
+
+      document.getElementById('notes-grid').innerHTML = list.map(n => `
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 rounded-full">${n.badge}</span>
+              <span class="text-xs text-slate-500 font-medium">${n.pages}</span>
+            </div>
+            <div class="flex items-start gap-3 pt-1">
+              <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-file-pdf"></i>
+              </div>
+              <h3 class="font-bold text-navy-900 text-sm sm:text-base leading-snug">${n.title}</h3>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">${n.desc}</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="openNoteModal(${n.id})" class="flex-1 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-navy-900 font-bold text-xs transition">
+              <i class="fa-regular fa-eye mr-1"></i> प्रीव्यू
+            </button>
+            <button onclick="quickDownload('${n.title.replace(/'/g, '')}')" class="flex-1 py-2 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white font-bold text-xs shadow-sm transition">
+              <i class="fa-solid fa-download mr-1"></i> डाउनलोड
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openNoteModal(id) {
+      const note = NOTES_DATA.find(n => n.id === id);
+      if (!note) return;
+      activeNoteTitle = note.title;
+      document.getElementById('note-modal-cat').textContent = `${note.category} • ${note.badge}`;
+      document.getElementById('note-modal-title').textContent = note.title;
+      document.getElementById('note-modal-desc').textContent = note.desc;
+      document.getElementById('note-modal-pages').textContent = note.pages;
+      document.getElementById('note-modal').classList.remove('hidden');
+    }
+    function closeNoteModal() {
+      document.getElementById('note-modal').classList.add('hidden');
+    }
+    function mockDownloadNote() {
+      closeNoteModal();
+      showToast(`"${activeNoteTitle.slice(0, 28)}..." डाउनलोड के लिए तैयार (डेमो मोड)`);
+    }
+    function quickDownload(title) {
+      showToast(`"${title.slice(0, 28)}..." डाउनलोड शुरू (डेमो मोड)`);
+    }
+
+    // ==================== DAILY TARGET ====================
+    function renderDailyTasks() {
+      const tasks = getDailyTasks();
+      const doneCount = tasks.filter(t => t.done).length;
+      const pct = tasks.length ? Math.round((doneCount / tasks.length) * 100) : 0;
+
+      document.getElementById('target-percent-badge').textContent = `${pct}% पूरा`;
+      document.getElementById('target-count-text').textContent = `${tasks.length} में से ${doneCount} कार्य पूरे`;
+      document.getElementById('target-progress-bar').style.width = `${pct}%`;
+
+      document.getElementById('daily-tasks-list').innerHTML = tasks.map(t => `
+        <div class="flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl border transition ${t.done ? 'bg-emerald-50/70 border-emerald-200' : 'bg-slate-50 border-slate-200'}">
+          <button onclick="toggleDailyTask('${t.id}')" class="flex items-center gap-3 text-left flex-1">
+            <span class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 transition ${t.done ? 'bg-emerald-600 text-white' : 'bg-white border-2 border-slate-300'}">
+              ${t.done ? '<i class="fa-solid fa-check text-xs"></i>' : ''}
+            </span>
+            <span class="text-sm font-semibold ${t.done ? 'line-through text-slate-400' : 'text-navy-900'}">${t.text}</span>
+          </button>
+          <button onclick="deleteDailyTask('${t.id}')" class="text-slate-400 hover:text-rose-600 p-1.5 transition" aria-label="हटाएं">
+            <i class="fa-solid fa-trash text-xs"></i>
+          </button>
+        </div>
+      `).join('');
+
+      updateSummaryWidgets();
+    }
+
+    function toggleDailyTask(id) {
+      const tasks = getDailyTasks().map(t => t.id === id ? { ...t, done: !t.done } : t);
+      saveDailyTasks(tasks);
+      renderDailyTasks();
+    }
+    function addDailyTask(e) {
+      e.preventDefault();
+      const input = document.getElementById('new-task-input');
+      const text = input.value.trim();
+      if (!text) return;
+      const tasks = getDailyTasks();
+      tasks.push({ id: `t_${Date.now()}`, text, done: false });
+      saveDailyTasks(tasks);
+      input.value = '';
+      renderDailyTasks();
+      showToast('नया डेली टारगेट जुड़ गया!');
+    }
+    function deleteDailyTask(id) {
+      const tasks = getDailyTasks().filter(t => t.id !== id);
+      saveDailyTasks(tasks);
+      renderDailyTasks();
+    }
+    function resetDailyTasks() {
+      const tasks = getDailyTasks().map(t => ({ ...t, done: false }));
+      saveDailyTasks(tasks);
+      renderDailyTasks();
+      showToast('सभी डेली टारगेट रीसेट कर दिए गए।');
+    }
+
+    // ==================== RESULTS HISTORY ====================
+    function renderResultsTab() {
+      const results = getSavedResults();
+      const total = results.length;
+      const avgAcc = total ? Math.round(results.reduce((s, r) => s + r.accuracy, 0) / total) : 0;
+      const best = total ? Math.max(...results.map(r => r.percent)) : 0;
+
+      document.getElementById('res-tab-total').textContent = total;
+      document.getElementById('res-tab-accuracy').textContent = `${avgAcc}%`;
+      document.getElementById('res-tab-best').textContent = `${best}%`;
+      document.getElementById('clear-results-btn').classList.toggle('hidden', total === 0);
+
+      const container = document.getElementById('results-history-container');
+      if (total === 0) {
+        container.innerHTML = `
+          <div class="p-10 text-center space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-2xl mx-auto">
+              <i class="fa-solid fa-clipboard-list"></i>
+            </div>
+            <h3 class="font-bold text-navy-900">अभी कोई टेस्ट रिजल्ट नहीं है</h3>
+            <p class="text-xs sm:text-sm text-slate-500">अपना पहला मॉक टेस्ट पूरा करें, आपका स्कोर और सटीकता यहाँ दिखाई देगी।</p>
+            <button onclick="switchTab('tests')" class="mt-2 bg-saffron-500 hover:bg-saffron-600 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition">
+              मॉक टेस्ट दें
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-xs text-slate-500 uppercase border-b border-slate-200">
+              <tr>
+                <th class="px-5 py-3.5 font-bold">टेस्ट का नाम</th>
+                <th class="px-4 py-3.5 font-bold text-center">स्कोर</th>
+                <th class="px-4 py-3.5 font-bold text-center">सटीकता</th>
+                <th class="px-4 py-3.5 font-bold text-center">सही / गलत</th>
+                <th class="px-5 py-3.5 font-bold text-right">दिनांक</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${results.map(r => `
+                <tr class="hover:bg-slate-50 transition">
+                  <td class="px-5 py-4">
+                    <div class="font-bold text-navy-900">${r.testTitle}</div>
+                    <div class="text-xs text-slate-500">${r.subject}</div>
+                  </td>
+                  <td class="px-4 py-4 text-center font-extrabold text-navy-900">${r.score} / ${r.totalMarks}</td>
+                  <td class="px-4 py-4 text-center">
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-full ${r.accuracy >= 70 ? 'bg-emerald-100 text-emerald-700' : 'bg-saffron-100 text-saffron-700'}">${r.accuracy}%</span>
+                  </td>
+                  <td class="px-4 py-4 text-center text-xs font-semibold text-slate-600">${r.correct} सही • ${r.wrong} गलत</td>
+                  <td class="px-5 py-4 text-right text-xs text-slate-500 whitespace-nowrap">${r.date}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function clearAllResults() {
+      saveResults([]);
+      renderResultsTab();
+      updateSummaryWidgets();
+      showToast('सभी पुराने रिजल्ट्स हटा दिए गए।');
+    }
+
+    // ==================== HEADER & HERO SUMMARY ====================
+    function updateSummaryWidgets() {
+      const results = getSavedResults();
+      const total = results.length;
+      const avgAcc = total ? Math.round(results.reduce((s, r) => s + r.accuracy, 0) / total) : 0;
+
+      const tasks = getDailyTasks();
+      const done = tasks.filter(t => t.done).length;
+      const pct = tasks.length ? Math.round((done / tasks.length) * 100) : 0;
+
+      document.getElementById('hero-total-tests').textContent = total;
+      document.getElementById('hero-avg-accuracy').textContent = `${avgAcc}%`;
+      document.getElementById('hero-target-text').textContent = `${done}/${tasks.length}`;
+      document.getElementById('hero-target-bar').style.width = `${pct}%`;
+      document.getElementById('header-target-progress').textContent = `${pct}% पूरा`;
+    }
+
+    // ==================== INIT ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderTestCards();
+      filterNotes('All');
+      renderDailyTasks();
+      updateSummaryWidgets();
+      switchTab('home');
+    });
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    const firebaseConfig = { apiKey:"AIzaSyClIB6JPHjsNlen-yjBkR71udAYLd-NWUU", authDomain:"dwivediexamportal.firebaseapp.com", projectId:"dwivediexamportal", storageBucket:"dwivediexamportal.firebasestorage.app", messagingSenderId:"102597542738", appId:"1:102597542738:web:e960cddd5a372b58daf08b", measurementId:"G-EXMS1SDWGG" };
+    const ADMIN_UID = "WhzPGJwylVhXhF2d2PGLjrigXjB2";
+    const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
+    let draftQuestions = [];
+    window.adminLogin = async () => { const msg=document.getElementById('admin-login-msg'); msg.textContent=''; try { const c=await signInWithEmailAndPassword(auth,document.getElementById('admin-email').value.trim(),document.getElementById('admin-password').value); if(c.user.uid!==ADMIN_UID){ await signOut(auth); throw new Error('यह अकाउंट Admin नहीं है।'); } } catch(e){ msg.textContent=e.message; } };
+    window.adminLogout = () => signOut(auth);
+    onAuthStateChanged(auth, async user => { const ok=!!user && user.uid===ADMIN_UID; document.getElementById('admin-login-box').classList.toggle('hidden',ok); document.getElementById('admin-work-box').classList.toggle('hidden',!ok); if(user && !ok) await signOut(auth); });
+    async function loadCloudQuizzes(){ try { const snap=await getDocs(collection(db,'quizzes')); window.setCloudTests(snap.docs.map(d=>({id:d.id,...d.data()}))); } catch(e){ console.warn('Quiz load failed:',e); } }
+    window.addEventListener('DOMContentLoaded',loadCloudQuizzes);
+    window.addQuestionDraft = () => { const v=id=>document.getElementById(id).value.trim(); const q=v('q-text'), options=[v('q-a'),v('q-b'),v('q-c'),v('q-d')]; if(!q || options.some(x=>!x)){ alert('प्रश्न और चारों विकल्प भरें।'); return; } draftQuestions.push({q,options,answer:Number(v('q-answer')),explanation:v('q-explanation'),difficulty:'Easy',topic:v('new-quiz-subject')||'सामान्य'}); document.getElementById('draft-count').textContent=`अभी ${draftQuestions.length} प्रश्न जुड़े हैं`; document.getElementById('draft-list').textContent=draftQuestions.map((x,i)=>`${i+1}. ${x.q}`).join(' | '); ['q-text','q-a','q-b','q-c','q-d','q-explanation'].forEach(id=>document.getElementById(id).value=''); };
+    window.saveCloudQuiz = async () => { const msg=document.getElementById('admin-save-msg'); const title=document.getElementById('new-quiz-title').value.trim(), subject=document.getElementById('new-quiz-subject').value.trim()||'सामान्य'; if(auth.currentUser?.uid!==ADMIN_UID){msg.textContent='पहले Admin Login करें।';return;} if(!title || !draftQuestions.length){msg.textContent='टेस्ट का नाम और कम से कम एक प्रश्न जोड़ें।';return;} try { await addDoc(collection(db,'quizzes'),{badge:'नया मॉक टेस्ट',title,description:`${subject} के ${draftQuestions.length} प्रश्न`,durationMinutes:Number(document.getElementById('new-quiz-minutes').value)||30,subject,color:'saffron',questions:draftQuestions,createdAt:serverTimestamp()}); draftQuestions=[]; document.getElementById('draft-count').textContent='अभी 0 प्रश्न जुड़े हैं'; document.getElementById('draft-list').textContent=''; msg.textContent='Quiz सेव हो गया! छात्रों के मॉक टेस्ट में दिखेगा।'; await loadCloudQuizzes(); } catch(e){msg.textContent='सेव नहीं हुआ: '+e.message+' (Firestore Rules जाँचें)';} };
+    window.extractQuizPdf = async () => { const f=document.getElementById('quiz-pdf-file').files[0], out=document.getElementById('quiz-pdf-text'); if(!f){alert('पहले PDF चुनें।');return;} try { const data=new Uint8Array(await f.arrayBuffer()); const pdf=await pdfjsLib.getDocument({data}).promise; let all=''; for(let i=1;i<=pdf.numPages;i++){const page=await pdf.getPage(i); const c=await page.getTextContent(); all+=`\n--- पेज ${i} ---\n`+c.items.map(x=>x.str).join(' ');} out.value=all; alert('PDF का टेक्स्ट निकल गया। अब देखकर प्रश्न नीचे एक-एक करके जोड़ें।'); } catch(e){alert('इस PDF का टेक्स्ट नहीं निकल पाया। यह स्कैन PDF हो सकती है।');} };
+  </script>
+</body>
+</html>
